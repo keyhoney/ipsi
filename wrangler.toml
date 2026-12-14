@@ -1,0 +1,11 @@
+# Cloudflare Pages 배포 설정
+# 빌드 출력 폴더와 R2 버킷 바인딩을 정의합니다.
+
+name = "ipsi-data"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "dist"
+
+# 입시 자료 파일용 R2 버킷 (Functions에서 R2_BUCKET 이름으로 접근)
+[[r2_buckets]]
+binding = "R2_BUCKET"
+bucket_name = "admission-materials"

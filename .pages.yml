@@ -1,0 +1,61 @@
+# Pages CMS 설정
+# 이 파일을 GitHub 저장소에 커밋한 뒤, https://app.pagescms.org 에서
+# 저장소를 연결하면 브라우저에서 입시 데이터를 작성/수정할 수 있습니다.
+# 저장하면 Git에 커밋되고, Cloudflare Pages가 자동으로 다시 배포합니다.
+
+content:
+  - name: ipsi
+    label: 입시 데이터
+    type: collection
+    path: src/content/ipsi
+    filename: "{year}-{month}-{day}-{primary}.mdx"
+    fields:
+      - name: title
+        label: 제목
+        type: string
+        required: true
+      - name: description
+        label: 요약 설명
+        type: text
+        required: true
+      - name: university
+        label: 대학명
+        type: string
+        required: true
+      - name: major
+        label: 학과/전형
+        type: string
+        required: true
+      - name: year
+        label: 입시 연도
+        type: number
+        required: true
+      - name: tags
+        label: 태그
+        type: string
+        list: true
+      - name: coverImage
+        label: 커버 이미지 URL 또는 경로
+        type: string
+      - name: admissionFiles
+        label: 첨부 입시 자료 (Cloudflare R2)
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: 파일명
+            type: string
+          - name: url
+            label: 파일 URL (R2 공개 URL)
+            type: string
+          - name: type
+            label: 유형 (pdf, image, excel, other)
+            type: string
+      - name: body
+        label: 본문
+        type: rich-text
+        required: true
+
+media:
+  input: public/uploads
+  output: /uploads
